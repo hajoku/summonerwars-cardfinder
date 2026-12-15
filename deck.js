@@ -1,10 +1,11 @@
 (async()=>{
-const D=await fetch('data/cards.json?v=202612151319').then(r=>r.json());
+const D=await fetch('data/cards.json?v=202612151327').then(r=>r.json());
 const BY=Object.fromEntries(D.cards.map(c=>[c.n,c]));
 let DECK={};
 try{DECK=JSON.parse(localStorage.getItem('sw-deck')||'{}')||{};}catch(e){DECK={};}
 const SP='start:';
 for(const k of Object.keys(DECK)){
+  const rn=(D.renamed||{})[k];if(rn&&BY[rn]&&DECK[k]>0){DECK[rn]=(DECK[rn]||0)+DECK[k];delete DECK[k];continue;}  // cards renamed to match the app
   if(k.startsWith(SP)&&BY[k.slice(SP.length)]&&DECK[k]>0){const n=k.slice(SP.length);DECK[n]=(DECK[n]||0)+DECK[k];}
   if(k.startsWith(SP)||!BY[k]||!(DECK[k]>0))delete DECK[k];
 }
