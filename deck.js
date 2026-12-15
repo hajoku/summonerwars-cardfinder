@@ -1,5 +1,5 @@
 (async()=>{
-const D=await fetch('data/cards.json?v=202611171739').then(r=>r.json());
+const D=await fetch('data/cards.json?v=202612151319').then(r=>r.json());
 const BY=Object.fromEntries(D.cards.map(c=>[c.n,c]));
 let DECK={};
 try{DECK=JSON.parse(localStorage.getItem('sw-deck')||'{}')||{};}catch(e){DECK={};}
@@ -92,7 +92,10 @@ function render(reset=true){
   const m=$('more');if(m)m.onclick=()=>{limit+=100;render(false);};
 }
 const dice=s=>s.replace(/\[(special|melee|ranged)\]/g,'<img class="die" src="img/icons/die_$1.png" alt="$1" title="$1">');
-function fmt(c){return dice(esc(c.tx)).split(' // ').map(p=>{const m=p.match(/^([^.]{2,32})\. (.*)$/);return c.t==='Unit'&&m?`<span class="ab">${m[1]}.</span> ${m[2]}`:p;}).join('<br>');}
+// a faction usually has one epic event (2 copies); some have two different ones (1 copy each)
+const epicsOf=f=>D.cards.filter(x=>x.cls==='Epic Event'&&x.f===f);
+const epicOk=(own,EP)=>own.length>0&&EP.length===own.length&&EP.every(c=>own.includes(c)&&DECK[c.n]===2/own.length);
+function fmt(c){return dice(esc(c.tx)).split(' // ').map(p=>{const m=p.match(/^([^.]{2,32})\. (.*)$/);return c.t==='Unit'&&m?`<span class="ab">${m[1]}${/[!?]$/.test(m[1])?'':'.'}</span> ${m[2]}`:p;}).join('<br>');}
 function abNames(c){return c.tx.split(' // ').map(p=>{const i=p.indexOf('. ');const nm=i>0&&i<34?p.slice(0,i):p;return `<span title="${esc(p)}">${esc(nm)}</span>`;}).join(', ');}
 function table(rows,kind=st.kind,pre=''){
   const U=kind==='Unit', key=$('sort').value;
@@ -115,7 +118,7 @@ function card(c,pre=''){
   if(c.hp!==null)stats.push(`<span class="stat"><i>Life</i>${c.hp}</span>`);
   if(c.str!==null)stats.push(`<span class="stat"><i>${c.mr==='Ranged'?'Ranged':'Melee'}</i>${c.str}</span>`);
   const tags=[];if(c.st)tags.push('Structure');if(c.lim)tags.push('Limited');if(c.ph)tags.push(c.ph);
-  const tx=dice(esc(c.tx)).split(' // ').map(p=>{const m=p.match(/^([^.]{2,32})\. (.*)$/);return c.t==='Unit'&&m?`<span class="ab">${m[1]}.</span> ${m[2]}`:p;}).join('<br>');
+  const tx=dice(esc(c.tx)).split(' // ').map(p=>{const m=p.match(/^([^.]{2,32})\. (.*)$/);return c.t==='Unit'&&m?`<span class="ab">${m[1]}${/[!?]$/.test(m[1])?'':'.'}</span> ${m[2]}`:p;}).join('<br>');
   return `<article class="card${cnt(pre+c.n)?' indeck':''}" data-card="${esc(pre+c.n)}"><div class="top"><div class="nm"><b>${esc(c.n)}</b><small>${esc(c.f)} · ${c.cls}</small></div><div class="syms">${syms}</div>${ctl(c,pre)}</div>
   <div class="stats">${stats.join('')}${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><p class="tx">${tx}</p></article>`;
 }
@@ -127,8 +130,8 @@ function change(key,d){
   // convenience: adding a summoner also adds its starting units and 2x its epic event (all removable)
   const c=BY[key];
   if(c.cls==='Summoner Unit'&&before===0&&k>0){
-    const epic=D.cards.find(x=>x.cls==='Epic Event'&&x.f===c.f);
-    if(epic&&!cnt(epic.n))setCount(epic.n,2);
+    const eps=epicsOf(c.f);
+    eps.forEach(e=>{if(!cnt(e.n))setCount(e.n,2/eps.length);});
     (D.start[c.f]||[]).forEach(n=>setCount(n,cnt(n)+1));
   }
   badge();
@@ -175,9 +178,9 @@ function checks(cards){
   add(!overS.length, overS.length?`At most 2 copies per standard event (${overS.map(c=>c.n).join(', ')})`:'At most 2 copies per standard event');
   const ne=sum(EP);
   if(summ){
-    const own=D.cards.find(c=>c.cls==='Epic Event'&&c.f===summ.f);
-    const ok=ne===2&&EP.length===1&&EP[0]===own;
-    add(ok, ok?`2× ${own.n} (epic event of ${summ.n})`:`Epic events must be 2× ${own?own.n:'the summoner’s epic event'} (has ${ne}${EP.some(c=>c!==own)?', including another faction’s epic':''})`);
+    const own=epicsOf(summ.f),want=own.map(e=>`${2/own.length}× ${e.n}`).join(' + ')||'the summoner’s epic event';
+    const ok=epicOk(own,EP);
+    add(ok, ok?`${want} (epic event${own.length>1?'s':''} of ${summ.n})`:`Epic events must be ${want} (has ${ne}${EP.some(c=>!own.includes(c))?', including another faction’s epic':''})`);
     const sy=new Set(summ.sy);
     const bad=cards.filter(c=>c.cls!=='Summoner Unit'&&c.cls!=='Epic Event'&&!c.sy.some(s=>sy.has(s)));
     add(!bad.length, bad.length?`Cards without a matching deck symbol: ${bad.map(c=>c.n).join(', ')}`:'All cards share a deck symbol with the summoner');
@@ -188,8 +191,7 @@ function checks(cards){
   // export needs only what the app derives from the faction: 1 summoner, 2x its epic event, its starting units
   let exportable=false;
   if(summ){
-    const own=D.cards.find(c=>c.cls==='Epic Event'&&c.f===summ.f);
-    exportable=!!own&&EP.length===1&&EP[0]===own&&DECK[own.n]===2&&start.every(n=>cnt(n)>=1)&&!!D.start[summ.f];
+    exportable=epicOk(epicsOf(summ.f),EP)&&start.every(n=>cnt(n)>=1)&&!!D.start[summ.f];
   }
   return {list:out,legal:out.every(x=>x.ok),summ,exportable};
 }

@@ -266,3 +266,19 @@ wfu6,Wayfarers,Eager Adventurer,Common Unit,False,False,4,2,3,3,Melee,Spirit,"Mo
 wfu5,Wayfarers,Gem Dancer,Common Unit,False,False,4,2,5,2,Melee,Cunning,"Movement, Push/Pull Enemies",Footwork
 wfu7,Wayfarers,Spirit Voyager,Common Unit,False,False,4,1,2,3,Ranged,Spirit,Movement,Spirit Leap
 wfu8,Wayfarers,Wayward Rogue,Common Unit,False,False,4,0,2,2,Melee,Cunning,Attack Range,Sneak Attack
+eau1,Empyreal Avians,Ra'Azhur,Summoner Unit,False,False,1,,10,5,Ranged,"Mercenary, Divine, Air","Movement, Card Advantage",Flight; Raise Decree
+eau2,Empyreal Avians,Thurak'Kai,Champion Unit,False,False,1,4,6,3,Melee,Divine,"Healing, Ally Support",Blessed; Ordained Guardian
+eau3,Empyreal Avians,Khera'Tahl,Champion Unit,False,False,1,4,6,3,Ranged,Air,"Push/Pull Enemies, Ally Support",Galewind; Ordained Tactician
+eau4,Empyreal Avians,Tey'Senu,Champion Unit,False,False,1,4,6,3,Ranged,"Air, Divine","Ally Support, Strength",Venerate; Ordained Captain
+eau5,Empyreal Avians,Aerie Skyguide,Common Unit,False,False,4,1,3,2,Melee,Divine,Movement,Chariot
+eau6,Empyreal Avians,Arbiter of Conflict,Common Unit,False,False,4,2,5,2,Melee,Divine,"Retaliation, Ally Support",Engage; Law of Engagement
+eau7,Empyreal Avians,Aerie Archer,Common Unit,False,False,4,1,3,1,Ranged,Air,Strength,Jack of All Trades
+eau8,Empyreal Avians,Aerie Knight,Common Unit,False,False,4,1,2,1,Melee,Air,"Strength, Summoning",Lancer; Protector
+gcu1,Goblin Circus,Ringo,Summoner Unit,False,False,1,,10,3,Ranged,"Mercenary, Cunning, Fire","Direct Damage, Splash Damage, Move Allies, Drawback",Start the Show
+gcu2,Goblin Circus,Blasto,Champion Unit,True,False,1,3,5,2,Melee,"Cunning, Fire","Movement, Splash Damage, Drawback",Blast Off!
+gcu3,Goblin Circus,Cyrie,Champion Unit,False,False,1,4,6,2,Melee,Cunning,"Movement, Attack Range, Splash Damage",Rolling Wheel; Ignited Ring
+gcu4,Goblin Circus,Burnie,Champion Unit,False,False,1,5,6,2,Ranged,Fire,"Direct Damage, Push/Pull Enemies",Flame Whip
+gcu5,Goblin Circus,Rope Runner,Common Unit,False,False,4,0,2,2,Melee,Cunning,Movement,Rope Running; High Wire Act
+gcu6,Goblin Circus,Sword Swallower,Common Unit,False,False,4,2,4,2,Melee,Fire,"Defense, Strength",Gulp; Flaming Sword Act
+gcu7,Goblin Circus,Circus Barker,Common Unit,False,False,4,1,2,2,Melee,Cunning,"Push/Pull Enemies, Movement",Step Right Up!; Swift
+gcu8,Goblin Circus,Fire Juggler,Common Unit,False,False,4,1,2,3,Ranged,Fire,"Drawback, Strength",Drop the Ball; Fire Juggling Act

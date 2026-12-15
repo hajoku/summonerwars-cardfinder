@@ -17,7 +17,9 @@ Attract,"Once per turn, during your Attack Phase, this unit may target a friendl
 Augment,"Instead of attacking with this unit, you may spend 2 boost to resolve an extra attack with a friendly adjacent summoner or champion.",Extra Attack
 Backstab,"When this unit attacks a unit from behind, it has +2 strength.",Strength
 Backtrack,"At the end of your Attack Phase, if this unit attacked an enemy unit this turn, you may spend 1 boost to place this unit adjacent to your summoner.",Movement
+Blast Off!,"Once per turn, during your turn, you may roll 8 dice. Place this unit a number of spaces away equal to the number of [ranged] rolled, if able. Add 1 damage to each card within 2 spaces of this unit. Then add 1 damage to this unit for each [special] rolled.","Movement, Splash Damage, Drawback"
 Blaze Step,"Once per turn, during your Attack Phase, you may either spend 1 boost from your summoner or add 1 damage to your summoner to place this unit adjacent to your summoner.",Movement
+Blessed,"After this unit attacks and destroys an enemy unit, remove 1 damage from a friendly unit within 2 spaces of this unit.",Healing
 Blood Begotten,"Before this unit attacks, you may add 1 damage to your summoner. If you do, this unit has +2 strength during that attack.",Strength
 Blood Bloom,"After each time a friendly unit within 2 spaces of this unit is destroyed, boost all friendly units that were within 2 spaces of this unit at that time.",Boost
 Blood Bond,"After this unit attacks an enemy unit, add boost to your summoner equal to the number of [special] rolled.",Boost
@@ -52,6 +54,7 @@ Chain Lightning,"Once per turn, during your Attack Phase, you may add 1 damage t
 Chain Shot,"After each time this unit attacks, if all dice rolled have a [ranged] symbol, it may attack again.",Extra Attack
 Charge,"Instead of moving normally, this unit may move 1 to 4 clear straight spaces. If this unit moves 3 or more spaces in one direction, it has +1 strength until the end of your turn.","Strength, Movement"
 Charged,"After summoning this unit, boost it.",Boost
+Chariot,"After a friendly summoner or champion attacks an enemy unit, if this unit is within 2 spaces of the attacking unit, you may place it directly in front of the attacking unit.",Movement
 Circuit,Adjacent units have Circuit.,Ally Support
 Citadel Champion,This unit has +1 strength for each friendly Citadel unit within 2 spaces.,Strength
 Climb,"When this unit moves, it may move 1 extra space and through structures.",Movement
@@ -85,6 +88,7 @@ Divine Shield,"Each time a friendly Citadel unit within 3 spaces of this unit is
 Dredge,"After summoning this unit, you may draw 1 card from the bottom of your draw pile.",Card Advantage
 Driver's Seat,"Once per turn, during your turn, if there is a unit under this card, you may force this card 1 or 2 spaces.","Movement, Structures"
 Driving Strike,"Once per turn, after this unit attacks, if there is a unit under it, you may resolve an extra attack with this unit.","Extra Attack, Structures"
+Drop the Ball,"After this unit attacks, if 0 [special] were rolled, discard 1 card from your hand.",Drawback
 Dubious,"At the end of your attack phase, if this unit did not attack an enemy unit, discard this unit.",Drawback
 Ebb and Flow,"After this unit moves, you may spend 1 boost to either remove 1 damage from this unit or add 2 damage to an adjacent common or champion.","Direct Damage, Healing"
 Elusive,"If this unit is not adjacent to any cards at the start of a turn, commons and champions cannot target it with attacks during that turn.",Defense
@@ -108,6 +112,9 @@ Fetch,"After this unit attacks and destroys an enemy unit, add 2 boost to your s
 Fiery Summon,You may summon Ember units adjacent to this unit.,Summoning
 Final Form,"When paying costs to summon this unit, you must also destroy a friendly Fungal Beast that has 5 or more boost. Replace the destroyed unit with this unit.",Summoning
 Fire Breath,"This unit may attack through units. When it does, [special] = add 1 damage to each unit between this unit and its target.","Attack Range, Splash Damage"
+Fire Juggling Act,"When this unit attacks, if it is damaged, [special] = [ranged].",Strength
+Flame Whip,"After this unit attacks a common, add 1 damage to the common, then force it 1 space away from this unit, if able. If this unit has 3 or more damage, this ability also affects champions and adds 2 damage instead.","Direct Damage, Push/Pull Enemies"
+Flaming Sword Act,"When this unit attacks, if it is damaged, [special] = [melee].",Strength
 Flesh Harvest,"After a friendly unit within 3 spaces of this unit is destroyed, boost this unit.",Boost
 Flight,"When this unit moves, it may move 1 extra space and through cards.",Movement
 Fluid,This unit may move through friendly units. Friendly units may attack through this unit.,Movement
@@ -123,6 +130,7 @@ Frenzy,"After each time this unit attacks an adjacent enemy card, roll a die. If
 Frost Axe,"After this unit moves, you may either boost it or spend all of its boost to place it under a friendly common within 3 spaces. When that common attacks, [special] = [melee].",Boost
 Frost Bolt,This unit has +1 strength for each adjacent friendly structure.,"Strength, Structures"
 Fungal Transformation,"After this unit is destroyed, if it had 3 or more boost, replace it with a Fungal Beast from your discard pile, if able.","Card Advantage, Summoning, On Death"
+Galewind,"After this unit attacks an enemy unit, this unit may target an enemy common within 2 spaces. Force the target 1 space.",Push/Pull Enemies
 Gang Up,"When this unit attacks, it has +1 strength for each other friendly unit adjacent to its target.",Strength
 Gate Breaker,You cannot build gates on your opponent's side of the battlefield.,Drawback
 Germinate,"After this unit attacks and destroys an enemy unit, you may replace the destroyed unit with a Vine Gate retrieved from your draw pile, hand or discard pile.","Card Advantage, Summoning"
@@ -134,14 +142,17 @@ Grow,"After this unit moves, boost it.",Boost
 Guarded,"The first time this unit is attacked on a turn, do not add more than 1 damage to it for that attack.",Defense
 Guardian,"After this unit attacks an enemy unit, you may place this unit adjacent to your summoner.",Movement
 Guidance,"At the start of your Summon Phase, draw 2 cards.",Card Advantage
+Gulp,"The first time this unit is attacked by an enemy [melee] unit on a turn, ignore 1 [melee] rolled.",Defense
 Heal,"Before this unit attacks a friendly common or champion, you may discard 1 card from your hand. If you do, instead of adding damage, remove a number of damage equal to the number of [melee] and [special] rolled.",Healing
 Healing Aura,"At the end of your Attack Phase, remove 1 damage from every common within 2 spaces of this unit.",Healing
 Heavy Mobile,"This card may move. After it moves, add 1 damage to it.","Movement, Structures, Drawback"
 Heist,"At the end of your turn, if this unit is in your opponent's back row, you may place it in your back row to gain 1 magic.",Magic
 Hero's Dance,"After your summoner moves or attacks, you may force this unit 1 space.",Movement
 Hibernate,"At the end of your Magic Phase, spend 1 boost. If you cannot, place this unit on the bottom of your draw pile.",Drawback
+High Wire Act,"When forcing this unit, if it is damaged, it may be forced 1 additional space.",Movement
 Ice Shards,"At the end of your Build Phase, you may spend 1 boost to add 1 damage to each enemy unit adjacent to 1 or more structures you control.","Direct Damage, Structures"
 Ignite,Friendly adjacent Ember units have +1 strength.,Ally Support
+Ignited Ring,"After this unit moves, if it is damaged, add 1 damage to each adjacent card.",Splash Damage
 Illusionist,"During your turn, you may spend 1 boost to retrieve an Illusory unit from your discard pile and summon it adjacent to this unit.","Card Advantage, Summoning"
 Illusions,"After this unit moves, it may exchange places with a friendly structure.","Movement, Structures"
 Illusory Possession,"Once per turn, during your Attack Phase, you may spend 1 magic to target an enemy common within 2 clear straight spaces of this unit. Take control of the target until the end of the phase.","Magic, Disruption"
@@ -163,11 +174,14 @@ Intel,"After this unit moves, you may draw 1 card.",Card Advantage
 Intercession,"After this unit attacks an enemy unit, draw cards equal to the number of [special] rolled.",Card Advantage
 Invigorate,"After summoning this unit, you may remove 1 damage from an adjacent common.",Healing
 Invoke Fear,"After an enemy unit ends its move adjacent to this unit, your opponent must discard 1 card from their hand, if able.",Disruption
+Jack of All Trades,"This unit has +1 strength for each other ability it has, to a maximum of +3.",Strength
 Judgment,"After this unit moves, you may spend any number of boost to add the same number of damage to an adjacent common or champion.",Direct Damage
 Juiced,This unit has +1 strength for each friendly Potion event in play.,Strength
 Kinetic Siphon,"Once per turn, after this unit attacks an enemy unit or is attacked by an enemy unit, boost this unit.",Boost
+Lancer,"After this unit moves, if it moved only in one direction, it has +1 strength for each space it moved until the end of your turn.",Strength
 Launch,"After building or summoning this structure, you may target a non-summoner within 3 spaces of it. Add 1 damage to the target.","Direct Damage, Structures"
 Law of Atonement,All commons within 2 spaces of this unit have Atone.,Ally Support
+Law of Engagement,All commons within 2 spaces of this unit have Engage.,"Ally Support, Retaliation"
 Law of Fortitude,All commons within 2 spaces of this unit have Tough.,"Ally Support, Defense"
 Law of Strength,All commons within 2 spaces of this unit have Strong.,Ally Support
 Lesser Feint,"After this unit attacks, you may force it 1 space.",Movement
@@ -188,8 +202,8 @@ Magic Junkie,"At the end of your turn, either spend 1 magic or discard this unit
 Magician,"After this unit attacks, if 1 or more [special] were rolled, gain 1 magic.",Magic
 Malleable,"Once per turn, during your turn, you may choose a Mutant unit in your hand and place it under this unit. If you do, remove 1 damage from this unit. This unit has +1 strength for each Mutant unit under it, and has the base abilities of those units.",Healing
 Master Builder,You may build structures diagonal to this unit.,Structures
-Master Plan,"At the start of your Build Phase, you may draw 1 card from the bottom of your draw pile.",Card Advantage
 Master of the Art,"At the end of your Summon Phase, this unit may target a friendly unit. This unit has the target's abilities until the end of your turn.",Ally Support
+Master Plan,"At the start of your Build Phase, you may draw 1 card from the bottom of your draw pile.",Card Advantage
 Mastermind,This unit has +1 strength for every 2 cards you have in your hand.,Strength
 Mend Structure,"After placing this unit under a friendly structure, remove 1 damage from that structure.","Healing, Structures"
 Mimic,"At the start of your Move Phase, this unit may target a common within 3 spaces. This unit has the target's abilities until the end of your turn.",Ally Support
@@ -201,6 +215,9 @@ Mount,"Before this unit moves, it may target a friendly adjacent unit without Mo
 Mutagist,"During your turn, you may spend 3 boost to retrieve a Mutant unit from your discard pile, reveal it, and add it to your hand.",Card Advantage
 Mutate,"When paying costs to summon this unit, you must also destroy a friendly Cultist or Mutant unit. Replace the destroyed unit with this unit.",Summoning
 On Fire,Adjacent cards have On Fire.,Direct Damage
+Ordained Captain,"While this unit is within 2 spaces of your summoner, all units within 2 spaces of your summoner have Venerate.","Ally Support, Strength"
+Ordained Guardian,"While this unit is within 2 spaces of your summoner, all units within 2 spaces of your summoner have Blessed.","Ally Support, Healing"
+Ordained Tactician,"While this unit is within 2 spaces of your summoner, all units within 2 spaces of your summoner have Galewind.","Ally Support, Push/Pull Enemies"
 Overcome,"When this unit attacks an adjacent unit, it has its strength increased by the base strength of its target.",Strength
 Overthrow,This unit has +2 strength when attacking an adjacent champion or summoner.,Strength
 Pack Call,"After summoning this unit, it may target a friendly Wolf common within 2 spaces. Place the target adjacent to this unit.",Move Allies
@@ -228,6 +245,7 @@ Quick Shot,"After this unit moves, it may target a unit within 3 clear straight 
 Quick Strike,"After this unit moves, it may target a unit that is adjacent or diagonal to it. Add 1 damage to the target.",Direct Damage
 Radiant Shot,This unit has +1 strength for every 2 magic you have.,"Strength, Magic"
 Raid,This unit may be summoned adjacent to a friendly unit that is on your opponent's side of the battlefield.,Summoning
+Raise Decree,"Once per turn, during your Summon Phase, you may retrieve and play a Decree event from your draw or discard pile.",Card Advantage
 Raise the Dead,"Once per turn, during your Summon Phase, you may add 2 damage to this unit to retrieve an Undead unit from your discard pile and place it adjacent to this unit.","Card Advantage, Summoning"
 Ram,"At the start of your Move Phase, this unit may target an adjacent enemy unit. Force the target 1 space. If you do, add 1 damage to it.","Direct Damage, Push/Pull Enemies"
 Rampage,"Twice per turn, after this unit attacks, if it is a Wolf unit, force it 1 space toward the enemy summoner, if able. If you do, resolve an extra attack with this unit, if able.","Extra Attack, Movement"
@@ -247,7 +265,9 @@ Return to Shadow,"During your turn, you may spend 2 boost to target a friendly u
 Return to Soil,"After this unit is destroyed, if it was boosted, boost your summoner.","Boost, On Death"
 Rig Explosives,"During your turn, you may place this unit under an adjacent card. After that card is destroyed, add 1 damage to each card that was adjacent to it.",Direct Damage
 Riposte,"After this unit is attacked by an adjacent enemy unit, if this unit is still in play, add 1 damage to that enemy.",Retaliation
+Rolling Wheel,This unit may move diagonally and may attack cards that are diagonal to it.,"Movement, Attack Range"
 Rooted,"Unless your draw pile is empty, this unit has -1 strength and cannot move or be forced.",Drawback
+Rope Running,"Instead of moving this unit, you may force it 1 to 2 spaces and through cards.",Movement
 Rupture,"At the end of your Magic Phase, if this unit has 3 or more boost, destroy it.","On Death, Drawback"
 Rush,"After summoning this unit, you may force it 1 space.",Movement
 Salvage,"After this unit destroys an enemy card on your turn, you may retrieve a structure from your discard pile, reveal it, and place it on top of your draw pile.","Card Advantage, Structures"
@@ -274,8 +294,10 @@ Spot Weakness,This unit has +1 strength when it attacks a unit that was already 
 Spread,Any unit that starts its move adjacent to this unit has Plague until the end of the turn.,Direct Damage
 Squadron,This unit has +1 strength for each friendly adjacent boosted card.,Strength
 Stalwart,"This unit cannot be forced, moved through, or attacked through by effects on cards your opponent controls.",Defense
+Start the Show,"Once per turn, during your Summon, Move, or Build Phase, you may target a friendly unit within 3 clear straight spaces. Add 1 damage to the target, then force it 1 space. If you do, add 1 damage to each card adjacent to it.","Direct Damage, Splash Damage, Move Allies, Drawback"
 Steadfast,This unit cannot be forced.,Defense
 Steady Shot,"If this unit moved 1 or fewer spaces this turn, it may attack through units.",Attack Range
+Step Right Up!,"After this unit moves, it may target an enemy common within 3 spaces. Force the target 1 space toward your summoner.",Push/Pull Enemies
 Store,"After this unit attacks an enemy unit, this unit may boost a friendly structure within 3 spaces.","Boost, Structures"
 Strong,This unit has +1 strength.,Strength
 Structural Shift,"After this unit moves, it may target a friendly structure within 3 spaces. Force the target 1 space.","Move Allies, Structures"
@@ -299,6 +321,7 @@ Treacherous,"At the start of your opponent's turn, they may spend 2 magic to tak
 Turbo,"Once per turn, during your Build Phase, you may force this unit 1 to 3 spaces.",Movement
 Undying Devotion,"After this unit is destroyed, roll a die. If a [special] is rolled and this unit is in a discard pile, add it to its owner's hand.","Card Advantage, On Death"
 Unwieldy Magic,"When this unit attacks, if 0 [special] are rolled, no damage is added to the target.",Drawback
+Venerate,"After this unit attacks an enemy unit, your summoner has +1 strength until the end of the turn.","Ally Support, Strength"
 Versatile,This unit may attack instead of moving and may move instead of attacking.,Extra Attack
 Vile Oration,Friendly 0-cost units within 2 spaces of this unit have +1 strength.,Ally Support
 Vine Grab,"After this unit moves, you may spend 1 boost to target an enemy common within 3 spaces. Force the target 1 space toward this unit.",Push/Pull Enemies

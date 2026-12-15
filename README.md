@@ -15,4 +15,4 @@ Build decks with the + / − buttons on every card. The Deck tab shows the curre
 
 The page loads its data with `fetch`, so open it through a web server (e.g. GitHub Pages), not as a local file.
 
-Unofficial fan-made reference. Not affiliated with or endorsed by Plaid Hat Games. Summoner Wars, card names, card texts, faction logos and deck symbols © Plaid Hat Games. Card data compiled from sw-zone.com and rulespal.com; it may contain errors — the printed cards are authoritative.
+Unofficial fan-made reference. Not affiliated with or endorsed by Plaid Hat Games. Summoner Wars, card names, card texts, faction logos and deck symbols © Plaid Hat Games. Card data compiled from sw-zone.com, rulespal.com and the official web app; it may contain errors — the printed cards are authoritative.
