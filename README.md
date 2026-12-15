@@ -16,3 +16,13 @@ Build decks with the + / − buttons on every card. The Deck tab shows the curre
 The page loads its data with `fetch`, so open it through a web server (e.g. GitHub Pages), not as a local file.
 
 Unofficial fan-made reference. Not affiliated with or endorsed by Plaid Hat Games. Summoner Wars, card names, card texts, faction logos and deck symbols © Plaid Hat Games. Card data compiled from sw-zone.com, rulespal.com and the official web app; it may contain errors — the printed cards are authoritative.
+
+## Updating the card data
+
+All card data comes from the official web app. When new factions or errata are released, run
+
+```
+python3 tools/update_from_app.py
+```
+
+It downloads the app's current JavaScript bundle and regenerates `data/cards.json` and the CSV files. Ability and event groups are not in the app; new abilities or events without groups are listed at the end — add their groups in `data/abilities.csv` / `data/events.csv` and run the script again.
