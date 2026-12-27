@@ -226,7 +226,7 @@ FRIENDLY = re.compile(r"\bfriendly ([A-Z][a-z]+)\b")
 
 
 def keywords(cards):
-    """Words from card names that other cards refer to ("a friendly Ember unit", "a Cultist or Mutant unit").
+    """Words in at least two card names that other cards refer to ("a friendly Ember unit", "a Cultist or Mutant unit").
     Sets c['kn'] (keywords in the card's name) and c['km'] (keywords its text mentions); returns the keywords."""
     said = {}
     for c in cards:
@@ -235,7 +235,7 @@ def keywords(cards):
         said[c['id']] = words
     named = lambda w: {c['id'] for c in cards if re.search(r'\b' + w + r'\b', c['n'])}
     kws = sorted(w for w in {w for s in said.values() for w in s}
-                 if named(w) and {i for i, s in said.items() if w in s} - named(w))
+                 if len(named(w)) > 1 and {i for i, s in said.items() if w in s} - named(w))
     for c in cards:
         c.pop('kn', None); c.pop('km', None)
         kn = [w for w in kws if re.search(r'\b' + w + r'\b', c['n'])]
