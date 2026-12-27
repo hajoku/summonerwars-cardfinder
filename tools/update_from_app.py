@@ -219,6 +219,32 @@ def split(v):
     return [x for x in (v or '').split(', ') if x]
 
 
+# ---------------------------------------------------------------- keywords
+LIST = re.compile(r"\b((?:[A-Z][a-z]+)(?:(?:, | or |, and an? |, and |, an? | and an? | or an? )[A-Z][a-z]+)*)\s+"
+                  r"(?:units?|cards?|events?|commons?|champions?|structures?|Beast)\b")
+FRIENDLY = re.compile(r"\bfriendly ([A-Z][a-z]+)\b")
+
+
+def keywords(cards):
+    """Words from card names that other cards refer to ("a friendly Ember unit", "a Cultist or Mutant unit").
+    Sets c['kn'] (keywords in the card's name) and c['km'] (keywords its text mentions); returns the keywords."""
+    said = {}
+    for c in cards:
+        words = {w for m in LIST.finditer(c['tx']) for w in re.findall(r'[A-Z][a-z]+', m.group(1))}
+        words |= set(FRIENDLY.findall(c['tx']))
+        said[c['id']] = words
+    named = lambda w: {c['id'] for c in cards if re.search(r'\b' + w + r'\b', c['n'])}
+    kws = sorted(w for w in {w for s in said.values() for w in s}
+                 if named(w) and {i for i, s in said.items() if w in s} - named(w))
+    for c in cards:
+        c.pop('kn', None); c.pop('km', None)
+        kn = [w for w in kws if re.search(r'\b' + w + r'\b', c['n'])]
+        km = [w for w in kws if w in said[c['id']]]
+        if kn: c['kn'] = kn
+        if km: c['km'] = km
+    return kws
+
+
 # ---------------------------------------------------------------- main
 def main():
     B = Bundle(load_bundle(sys.argv[1] if len(sys.argv) > 1 else None))
@@ -312,12 +338,13 @@ def main():
         start[f] = prev if sorted(prev) == sorted(names) else names   # keep the old order if nothing changed
     starter = B.starter_decks()
 
+    kws = keywords(cards)
     facs = sorted({c['f'] for c in cards})
     data = dict(old)
     data.update(cards=[{k: v for k, v in c.items() if not k.startswith('_')} for c in cards], facs=facs,
                 groups={k: {g: sorted(v) for g, v in d.items()} for k, d in groups.items()},
                 start=dict(sorted(start.items())), factionCodes={f: sorted({c['id'][:2] for c in cards if c['f'] == f})[0] for f in facs},
-                codeAlias=alias, starter={f: deck for f, (_, deck) in sorted(starter.items())}, renamed=renamed)
+                keywords=kws, codeAlias=alias, starter={f: deck for f, (_, deck) in sorted(starter.items())}, renamed=renamed)
     (DATA / 'cards.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 
     # CSVs

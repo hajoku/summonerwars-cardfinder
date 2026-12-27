@@ -1,5 +1,5 @@
 (async()=>{
-const D=await fetch('data/cards.json?v=202612151327').then(r=>r.json());
+const D=await fetch('data/cards.json?v=202612272007').then(r=>r.json());
 const BY=Object.fromEntries(D.cards.map(c=>[c.n,c]));
 let DECK={};
 try{DECK=JSON.parse(localStorage.getItem('sw-deck')||'{}')||{};}catch(e){DECK={};}
@@ -17,7 +17,7 @@ let mode='search';
 const $=id=>document.getElementById(id);
 const CLS={Unit:['Summoner Unit','Champion Unit','Common Unit'],Event:['Standard Event','Epic Event']};
 const PH=['Summon Phase','Move Phase','Build Phase','Attack Phase','Magic Phase','Any Phase'];
-const st={kind:'Unit',sy:new Set(),cls:new Set(),ph:new Set(),g:new Set(),struct:'',mr:''};
+const st={kind:'Unit',sy:new Set(),cls:new Set(),ph:new Set(),g:new Set(),struct:'',mr:'',kw:new Set(),kwm:''};
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('symChips').innerHTML=D.syms.map(s=>`<button type="button" class="sym" data-s="${s}" aria-pressed="false" aria-label="${s}" title="${s}"><img src="img/symbols/${s}.png" alt=""></button>`).join('');
 const chipHtml=a=>a.map(s=>`<button type="button" class="chip" data-s="${s}" aria-pressed="false">${s.replace(' Phase','')}</button>`).join('');
@@ -50,10 +50,15 @@ $('cls').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)tog
 $('ph').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)toggle(st.ph,b);});
 $('grps').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){toggle(st.g,b);$('grpN').textContent=st.g.size?`(${st.g.size})`:'';}});
 $('kind').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v!==st.kind){setKind(b.dataset.v);render();}});
+// keywords: words from card names that other cards refer to (in the name and/or mentioned in the text)
+$('kws').innerHTML=chipHtml(D.keywords||[]);
+$('kws').querySelectorAll('.chip').forEach(b=>{const k=b.dataset.s,nn=D.cards.filter(c=>(c.kn||[]).includes(k)).length,nm=D.cards.filter(c=>(c.km||[]).includes(k)).length;b.title=`${nn} with “${k}” in the name, ${nm} mentioning it`;});
+$('kws').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){toggle(st.kw,b);$('kwN').textContent=st.kw.size?`(${st.kw.size})`:'';}});
+$('kwm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.kwm=b.dataset.v;$('kwm').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();});
 $('mr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.mr=b.dataset.v;$('mr').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();});
 $('struct').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.struct=b.dataset.v;$('struct').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();});
 ['q','sort','costMin','costMax','strMin','strMax','hpMin','hpMax'].forEach(id=>$(id).addEventListener('input',()=>render()));
-$('reset').addEventListener('click',()=>{st.sy.clear();st.struct='';setKind(st.kind);
+$('reset').addEventListener('click',()=>{st.sy.clear();st.struct='';st.kw.clear();st.kwm='';$('kwN').textContent='';$('kwm').querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',i===0));setKind(st.kind);
   document.querySelectorAll('.sym,.chip').forEach(c=>c.setAttribute('aria-pressed','false'));$('symChips').classList.add('none');
   $('struct').querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',i===0));
   ['q','costMin','costMax','strMin','strMax','hpMin','hpMax'].forEach(id=>$(id).value='');render();});
@@ -79,6 +84,7 @@ function render(reset=true){
     if(st.ph.size&&!st.ph.has(c.ph))return false;
     if(st.mr&&c.mr!==st.mr)return false;
     if(st.g.size&&!c.g.some(x=>st.g.has(x)))return false;
+    if(st.kw.size&&!((st.kwm!=='text'&&(c.kn||[]).some(k=>st.kw.has(k)))||(st.kwm!=='name'&&(c.km||[]).some(k=>st.kw.has(k)))))return false;
     if(st.struct!==''&&c.st!==(st.struct==='1'))return false;
     if(UNOWNED.has(c.f))return false;
     if(st.sy.size&&!c.sy.some(s=>st.sy.has(s)))return false;
@@ -377,7 +383,7 @@ $('inKeep').addEventListener('click',()=>{pending=null;$('incoming').hidden=true
 window.addEventListener('hashchange',readHash);
 // ---- search state in the URL ----
 let booting=true;
-const SKEYS=['kind','q','sy','cls','ph','g','struct','mr','cost','hp','str','sort','view'];
+const SKEYS=['kind','q','sy','kw','kwm','cls','ph','g','struct','mr','cost','hp','str','sort','view'];
 function searchParams(){
   const q=new URLSearchParams();
   const range=(a,b)=>{const x=$(a).value.trim(),y=$(b).value.trim();return x||y?`${x}-${y}`:'';};
@@ -388,6 +394,7 @@ function searchParams(){
   put('cls',[...st.cls].map(c=>c.split(' ')[0].toLowerCase()).join(','));
   put('ph',[...st.ph].map(c=>c.split(' ')[0].toLowerCase()).join(','));
   put('g',[...st.g].join(','));
+  put('kw',[...st.kw].join(','));put('kwm',st.kwm);
   put('struct',st.struct===''?'':st.struct==='1'?'yes':'no');
   put('mr',st.mr.toLowerCase());
   put('cost',range('costMin','costMax'));put('hp',range('hpMin','hpMax'));put('str',range('strMin','strMax'));
@@ -410,7 +417,9 @@ function applySearch(q){
   pick(st.ph,'ph',list('ph'),(s,v)=>lc(s.split(' ')[0])===lc(v)||lc(s)===lc(v));
   pick(st.g,'grps',list('g'),(s,v)=>lc(s)===lc(v));
   $('grpN').textContent=st.g.size?`(${st.g.size})`:'';if(st.g.size)$('grpBox').open=true;
+  pick(st.kw,'kws',list('kw'),(s,v)=>lc(s)===lc(v));$('kwN').textContent=st.kw.size?`(${st.kw.size})`:'';if(st.kw.size)$('kwBox').open=true;
   const seg=(id,val)=>{$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===val));};
+  {const v=lc(q.get('kwm')||'');st.kwm=v==='name'||v==='text'?v:'';seg('kwm',st.kwm);}
   const s=q.get('struct');st.struct=s==='yes'?'1':s==='no'?'0':'';seg('struct',st.struct);
   const m=lc(q.get('mr')||'');st.mr=m==='melee'?'Melee':m==='ranged'?'Ranged':'';seg('mr',st.mr);
   $('q').value=q.get('q')||'';

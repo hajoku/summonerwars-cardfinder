@@ -7,8 +7,8 @@
 <meta name="description" content="Search and filter all Summoner Wars (Second Edition) cards by deck symbol, faction, class, ability groups, cost, life and strength.">
 <link rel="icon" href="img/symbols/Mercenary.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Alegreya+Sans:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=202612151327">
-<link rel="stylesheet" href="deck.css?v=202612151327">
+<link rel="stylesheet" href="style.css?v=202612272007">
+<link rel="stylesheet" href="deck.css?v=202612272007">
 </head>
 <body>
 <div class="wrap">
@@ -54,6 +54,13 @@
         <summary class="lbl"><span id="grpLbl">Ability groups</span> <span class="grpn" id="grpN"></span></summary>
         <p class="hint" id="grpHint">Hover a group to see its abilities.</p>
         <div class="chips" id="grps"></div>
+      </details>
+
+      <details class="grp sub" id="kwBox">
+        <summary class="lbl">Keywords <span class="grpn" id="kwN"></span></summary>
+        <p class="hint">Words from card names that other cards refer to, e.g. “a friendly Ember unit”.</p>
+        <div class="seg" id="kwm"><button type="button" data-v="" aria-pressed="true">Both</button><button type="button" data-v="name" aria-pressed="false">In name</button><button type="button" data-v="text" aria-pressed="false">In text</button></div>
+        <div class="chips" id="kws"></div>
       </details>
 
       <div class="grp"><div class="lbl">Cost</div>
@@ -111,6 +118,6 @@
     <p>Summoner Wars, card names, card texts, faction logos and deck symbols © Plaid Hat Games. Card data compiled from <a href="https://sw-zone.com" rel="noopener">sw-zone.com</a> and <a href="https://rulespal.com" rel="noopener">rulespal.com</a>. It may contain errors; the printed cards are authoritative.</p>
   </footer>
 </div>
-<script src="deck.js?v=202612151327" defer></script>
+<script src="deck.js?v=202612272007" defer></script>
 </body>
 </html>
